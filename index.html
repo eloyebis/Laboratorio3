@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Hola Docker!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #ff6b6b, #c0392b);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 4rem 3rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            transform: translateY(0);
+            animation: float 6s ease-in-out infinite;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .logo-container {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 2rem auto;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 25px rgba(255,255,255,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .logo-container svg {
+            width: 70px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255, 0.5); }
+            70% { box-shadow: 0 0 0 25px rgba(255,255,255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255, 0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            line-height: 1.6;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Animated background shapes */
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10){ left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <ul class="circles">
+        <li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    
+    <div class="container">
+        <div class="glass-card">
+            <div class="logo-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M13.983 11.082h2.15v2.146h-2.15v-2.146zm-2.887 0h2.15v2.146h-2.15v-2.146zm-2.88 0h2.148v2.146h-2.148v-2.146zm9.055 0h2.148v2.146h-2.148v-2.146zm-5.76-2.583h2.15v2.144h-2.15v-2.144zm-2.88 0h2.148v2.144h-2.148v-2.144zm5.767 0h2.148v2.144h-2.148v-2.144zm0-2.584h2.148v2.146h-2.148v-2.146zm2.88 2.584h2.15v2.144h-2.15v-2.144zm0-2.584h2.15v2.146h-2.15v-2.146zm-5.76-2.585h2.15v2.146h-2.15v-2.146zm-2.88 10.334c-.16 0-.317-.008-.475-.02-3.804-.26-6.402-2.128-6.402-2.128l.582-4.144a1.867 1.867 0 0 1 .157-.591c.143-.31.36-.58.625-.785l.03-.024.008-.01.076-.053.05-.034.004-.002a2.383 2.383 0 0 1 1.054-.366c.214-.027.428-.018.636.026.474.098.885.346 1.18.704.288.35.45.81.44 1.306-.01.442-.147.854-.383 1.196l-.01.01-.01.018-.008.01c-.138.168-.297.32-.475.453-.19.143-.404.257-.636.335v.002H3.778l-.3 2.126s1.867 1.252 5.04 1.488c2.925.215 6.002-.192 8.355-1.28l.592-2.316h1.22l.535 2.56a23.951 23.951 0 0 1-5.237 1.455"/>
+                </svg>
+            </div>
+            <h1>¡Adios Alumno!</h1>
+            <p>Bienvenidos a la clase. <br>Esta página web dinámica está siendo servida en tiempo real desde un contenedor de Docker usando Nginx.</p>
+        </div>
+    </div>
+</body>
+</html>
